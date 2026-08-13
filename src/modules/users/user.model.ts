@@ -19,8 +19,7 @@ export interface IUserDocument extends Document {
   isBanned: boolean;
   role: "user" | "admin" | "moderator";
 
-  refreshTokenVersion: number;
-  lastLoginAt?: Date;
+  refreshTokenVersion: number;  lastLoginAt?: Date;
   lastLoginIp?: string;
   failedLoginAttempts: number;
   lockedUntil?: Date;
@@ -30,7 +29,7 @@ export interface IUserDocument extends Document {
   emailVerifyToken?: string;
   emailVerifyExpires?: Date;
 
-  locale: string;
+  locale?: string;
   timezone?: string;
   pushToken?: string;
 

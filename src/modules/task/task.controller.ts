@@ -177,6 +177,6 @@ export const deleteTask = async (req: Request, res: Response, next: NextFunction
 };
 
 
-export const taskController ={
-    createTask, deleteTask,updateTask,completeTask,assignTask
+export const taskController = {
+    createTask, getTasks, getTaskById, updateTask, assignTask, completeTask, deleteTask
 }
