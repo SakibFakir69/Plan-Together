@@ -1,0 +1,17 @@
+
+Dockerfile
+.vscode
+.env
+.env.local
+.gitignore
+.package.json
+.package-lock.json
+
+node_modules
+npm-debug.log
+.git
+.gitignore
+build
+dist
+.env
+*.md
