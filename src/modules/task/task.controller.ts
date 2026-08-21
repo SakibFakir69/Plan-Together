@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 
 
 import { Request, Response, NextFunction } from "express";
@@ -10,7 +11,21 @@ export const createTask = async (req: Request, res: Response, next: NextFunction
         const { workspaceId } = req.params;
         const { title, description, category, assignedUser, dueDate, rewardPoints } = req.body;
         const createdBy = req.user?.id;
-        
+
+        if (typeof workspaceId !== "string") {
+            return res.status(httpStatus.BAD_REQUEST).json({
+                success: false,
+                message: "Invalid workspace ID",
+            });
+        }
+
+        if (!Types.ObjectId.isValid(workspaceId)) {
+            return res.status(httpStatus.BAD_REQUEST).json({
+                success: false,
+                message: "Invalid workspace ID",
+            });
+        }
+
 
         if (!createdBy) {
             return res.status(httpStatus.UNAUTHORIZED).json({ success: false, message: "Unauthorized" });
@@ -24,7 +39,8 @@ export const createTask = async (req: Request, res: Response, next: NextFunction
         }
 
         const task = await TaskModel.create({
-            workspaceId,
+            workspaceId: new Types.ObjectId(workspaceId),
+
             title,
             description,
             category,
@@ -128,7 +144,7 @@ export const assignTask = async (req: Request, res: Response, next: NextFunction
 
 export const completeTask = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        
+
 
         const { taskId } = req.params;
         const completedBy = req.user?.id;
@@ -151,7 +167,7 @@ export const completeTask = async (req: Request, res: Response, next: NextFuncti
             return res.status(httpStatus.NOT_FOUND).json({ success: false, message: "Task not found" });
         }
 
-       
+
 
         return res.status(httpStatus.OK).json({ success: true, message: "Task completed", data: task });
     } catch (error) {
