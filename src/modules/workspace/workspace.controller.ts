@@ -5,6 +5,7 @@ import { WorkspaceModel } from "./workspace.model";
 import httpStatus from "http-status";
 import { generateInviteCode } from "../../utils/genrate-invite-code";
 import { FAMILY_DEFAULT_CATEGORIES, STUDENT_DEFAULT_CATEGORIES } from "../../constant/workspace/constant.workspace";
+import { ObjectId, Types } from "mongoose";
 
 
 
@@ -207,7 +208,7 @@ const deleteWorkSpace = async (
 const joinWorkspaceByCode = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { inviteCode } = req.body;
-    const userId = req.user?.id;
+    const userId = req.user?.id ;
 
     if (!userId) {
       return res.status(httpStatus.UNAUTHORIZED).json({ success: false, message: "Unauthorized" });
@@ -240,7 +241,8 @@ const joinWorkspaceByCode = async (req: Request, res: Response, next: NextFuncti
     }
 
     // public workspace -> add immediately
-    workspace.members.push({ user: userId, role: "user" });
+    workspace.members.push({ user: new Types.ObjectId(userId), role: "user" });
+
     await workspace.save();
 
     // tell everyone currently in the workspace room that someone joined

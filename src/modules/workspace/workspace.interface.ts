@@ -15,7 +15,7 @@ export const memberRoleEnum = {
 export interface IWorkspaceMember {
   user: Types.ObjectId;
   role: "admin" | "sub-admin" | "user";
-  rewardPoints:number,
+  rewardPoints?:number,
   joinedAt?: Date;
 }
 
