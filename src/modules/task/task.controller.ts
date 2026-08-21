@@ -51,9 +51,9 @@ export const getTasks = async (req: Request, res: Response, next: NextFunction) 
         const { category, isComplete, assignedUser } = req.query;
 
         const filter: Record<string, unknown> = { workspaceId };
-        if (category) filter.category = category;
+        if (category) filter.category = category as string;
         if (isComplete !== undefined) filter.isComplete = isComplete === "true";
-        if (assignedUser) filter.assignedUser = assignedUser;
+        if (assignedUser) filter.assignedUser = assignedUser as string;
 
         const tasks = await TaskModel.find(filter).sort({ dueDate: 1, createdAt: -1 });
 
@@ -62,7 +62,6 @@ export const getTasks = async (req: Request, res: Response, next: NextFunction) 
         next(error);
     }
 };
-
 
 export const getTaskById = async (req: Request, res: Response, next: NextFunction) => {
     try {
