@@ -18,7 +18,9 @@ const initSocket = (mainServer: http.Server) => {
     // ADD AUTH MIDDLEWARE GAVE PERMANENTLY ADDRESS
 
     io.use((socket,next)=>{
+
         const token =socket.handshake.auth?.token;
+        
           if (!token) return next(new Error("Unauthorized: no token"));
 
            try {

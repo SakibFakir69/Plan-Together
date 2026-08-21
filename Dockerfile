@@ -1,13 +1,13 @@
 # BUILD TIME STAGE
 
 # START DOCKER FILE
-FROM node:18-alpine
+FROM node:18-alpine as builder
 # MAKE APP ROOT FOR THIS CONTAINER
 WORKDIR /app
 # COPY ALL PACKAGE FOR THIS PROJECT
 COPY package.json package-lock.json ./
 # INSTALL WHEN BUILD
-RUN npm Ci
+RUN npm ci
 # COPY ALL FROM THIS FILE
 COPY . .
 # BUILD THE SCRIPT
@@ -16,8 +16,7 @@ RUN npm run build
 
 
 # NOW BUILD FOR RUN TIME AND REDUCE SIZE OF CONTAINER
-FROM node:18-apline AS producation
-
+FROM node:18-alpine AS production
 # RUN TIME WORKDIR
 WORKDIR /app
 # COPY DEPENDENCY
@@ -25,7 +24,7 @@ COPY package.json package-lock.json ./
 # INSTALL PRODUCATION  DEPENDENCY ONLY
 RUN npm ci --omit=dev
 # COPY ALREADY BUILD JAR FILE
-COPY --from=build  /app/dist ./dist
+COPY --from=builder  /app/dist ./dist
 # EXPOSE APPLICATION PORT 5000
 EXPOSE 5000
 # START APPLICATION
