@@ -28,6 +28,7 @@ export const updateProfileSchema = z.object({
   username: z.string().min(3).max(20).regex(/^[a-zA-Z0-9_]+$/).optional(),
   avatarUrl: z.string().url().optional(),
   locale: z.string().optional(),
+  password:z.string()
 });
 
 export const forgotPasswordSchema = z.object({
