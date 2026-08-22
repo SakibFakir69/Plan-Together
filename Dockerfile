@@ -28,5 +28,5 @@ COPY --from=builder  /app/dist ./dist
 # EXPOSE APPLICATION PORT 5000
 EXPOSE 5000
 # START APPLICATION
-CMD ["node","app/dist/server.js"]
+CMD ["node","dist/server.js"]
 
