@@ -9,3 +9,5 @@ node_modules/
 
 # lock file (optional, usually you KEEP this in real projects)
 package-lock.json
+
+dist/
