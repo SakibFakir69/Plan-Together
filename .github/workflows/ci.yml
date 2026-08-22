@@ -2,7 +2,7 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [main]
+    branches: [main ]
   pull_request:
     branches: [main]
 
@@ -30,6 +30,12 @@ jobs:
         # BUILD PTOJECT
       - name: Build Node Project
         run: npm run build
- 
+  deploy:
+  
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy
+        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"   
 
 
