@@ -40,7 +40,6 @@ export const createTask = async (req: Request, res: Response, next: NextFunction
 
         const task = await TaskModel.create({
             workspaceId: new Types.ObjectId(workspaceId),
-
             title,
             description,
             category,
